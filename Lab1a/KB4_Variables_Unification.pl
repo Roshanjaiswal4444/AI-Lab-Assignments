@@ -1,7 +1,6 @@
-female(asha).
-female(priya).
-female(riya).
-admires(nabin,asha).
-admires(nabin,priya).
-admires(suman,riya).
-admires(asha,suman).
+usesLanguage(asha,python).
+usesLanguage(asha,java).
+usesLanguage(rohan,cpp).
+usesLanguage(mira,python).
+ownsDevice(asha,laptop).
+ownsDevice(rohan,tablet).
