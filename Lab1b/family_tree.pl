@@ -5,7 +5,7 @@ parent(meena, kavya).
 parent(aman, rohit).
 parent(neha, rohit).
 parent(kavya, diya).
-parent arun, diya).
+parent(arun, diya).
 
 male(raj).
 male(aman).
