@@ -1,45 +1,38 @@
-# Lab 1b - Family Tree
+1 ?- parent(raj,aman).
+true.
 
-This program represents a small family using facts and rules.
+2 ?- parent(meena,rohit).
+false.
 
-## Load the program
+3 ?- mother(meena,kavya).
+true.
 
-```prolog
-?- ['Lab1b/family_tree.pl'].
-```
+4 ?- father(raj,aman).
+true.
 
-## Example queries
+5 ?- sibling(aman,kavya).
+true.
 
-| Query | Expected result |
-|---|---|
-| `parent(raj, aman).` | `true.` |
-| `father(raj, aman).` | `true.` |
-| `mother(meena, kavya).` | `true.` |
-| `son(aman, meena).` | `true.` |
-| `daughter(kavya, raj).` | `true.` |
-| `sibling(aman, kavya).` | `true.` |
-| `grandparent(raj, rohit).` | `true.` |
-| `grandfather(raj, rohit).` | `true.` |
-| `grandmother(meena, rohit).` | `true.` |
-| `spouse(raj, meena).` | `true.` |
-| `spouse(meena, raj).` | `true.` |
+6 ?- sibling(rohit,diya).
+false.
 
-## Finding answers with variables
+7 ?- grandparent(raj,rohit).
+true.
 
-Use a capital letter for a variable.
+8 ?- grandfather(raj,rohit).
+true.
 
-- `parent(raj, X).` finds Raj's children.
-- `mother(X, rohit).` finds Rohit's mother.
-- `sibling(X, kavya).` finds Kavya's sibling.
-- `grandparent(X, diya).` finds Diya's grandparents.
+9 ?- grandmother(meena,rohit).
+true.
 
-Press `;` in SWI-Prolog to see another answer when one is available.
+10 ?- spouse(raj,meena).
+true.
 
-## Concepts used
+11 ?- spouse(meena,raj).
+true.
 
-- Facts describe parent, gender, and marriage relationships.
-- Rules derive relationships such as father, mother, sibling, and grandparent.
-- Variables allow one rule to work with different family members.
-- The spouse rule checks the marriage fact in either direction.
+12 ?- daughter(kavya,raj).
+true.
 
-Graph Search and Routing are intentionally not included yet because these topics have not been covered in class.
+13 ?- son(aman,meena).
+true.
