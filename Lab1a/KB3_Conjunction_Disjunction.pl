@@ -1,10 +1,11 @@
-happy(suman).
-listensToMusic(asha).
-listensToMusic(priya).
-playsGuitar(asha) :-
-    listensToMusic(asha),
-    happy(asha).
-playsGuitar(suman) :-
-    listensToMusic(suman).
-playsGuitar(suman) :-
-    happy(suman).
+registered(isha).
+paidLabFee(isha).
+facultyMember(karim).
+labAssistant(suman).
+canUseComputerLab(X) :-
+    registered(X),
+    paidLabFee(X).
+canAccessServer(X) :-
+    facultyMember(X).
+canAccessServer(X) :-
+    labAssistant(X).
