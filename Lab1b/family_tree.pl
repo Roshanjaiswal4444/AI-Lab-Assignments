@@ -1,23 +1,24 @@
-parent(raj, aman).
-parent(meena, aman).
-parent(raj, kavya).
-parent(meena, kavya).
-parent(aman, rohit).
-parent(neha, rohit).
-parent(kavya, diya).
-parent(arun, diya).
+parent(suresh, anil).
+parent(mina, anil).
+parent(suresh, kavita).
+parent(mina, kavita).
+parent(anil, kabir).
+parent(lata, kabir).
+parent(kavita, samira).
+parent(mahesh, samira).
 
-male(raj).
-male(aman).
-male(rohit).
-male(arun).
-female(meena).
-female(kavya).
-female(neha).
-female(diya).
+male(suresh).
+male(anil).
+male(kabir).
+male(mahesh).
+female(mina).
+female(lata).
+female(kavita).
+female(samira).
 
-married(raj, meena).
-married(aman, neha).
+married(suresh, mina).
+married(anil, lata).
+married(kavita, mahesh).
 
 father(X,Y) :-
     parent(X,Y),
@@ -36,13 +37,19 @@ daughter(X,Y) :-
     female(X).
 
 sibling(X,Y) :-
-    parent(Z,X),
-    parent(Z,Y),
+    parent(P,X),
+    parent(P,Y),
+    X \= Y.
+
+cousin(X,Y) :-
+    parent(P,X),
+    sibling(P,S),
+    parent(S,Y),
     X \= Y.
 
 grandparent(X,Y) :-
-    parent(X,Z),
-    parent(Z,Y).
+    parent(X,P),
+    parent(P,Y).
 
 grandfather(X,Y) :-
     grandparent(X,Y),
@@ -52,7 +59,27 @@ grandmother(X,Y) :-
     grandparent(X,Y),
     female(X).
 
+uncle(X,Y) :-
+    male(X),
+    sibling(X,P),
+    parent(P,Y).
+
+aunt(X,Y) :-
+    female(X),
+    sibling(X,P),
+    parent(P,Y).
+
 spouse(X,Y) :-
     married(X,Y).
 spouse(X,Y) :-
     married(Y,X).
+
+father_in_law(X,Y) :-
+    male(X),
+    parent(X,C),
+    spouse(C,Y).
+
+mother_in_law(X,Y) :-
+    female(X),
+    parent(X,C),
+    spouse(C,Y).
