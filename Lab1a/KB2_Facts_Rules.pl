@@ -1,8 +1,8 @@
-happy(asha).
-listensToMusic(nabin).
-listensToMusic(asha) :-
-    happy(asha).
-playsGuitar(asha) :-
-    listensToMusic(asha).
-playsGuitar(nabin) :-
-    listensToMusic(nabin).
+registered(mira).
+completedSafetyTraining(mira).
+completedSafetyTraining(abin).
+canEnterLab(X) :-
+    registered(X),
+    completedSafetyTraining(X).
+canBorrowEquipment(X) :-
+    canEnterLab(X).
