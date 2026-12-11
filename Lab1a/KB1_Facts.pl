@@ -1,8 +1,8 @@
-student(asha).
-student(nabin).
-teacher(suman).
-female(asha).
-female(priya).
-playsGuitar(suman).
-playsFootball(nabin).
-collegeProgram.
+student(isha).
+student(karan).
+instructor(meera).
+female(isha).
+female(meera).
+playsChess(karan).
+attendsWorkshop(isha).
+memberOfRoboticsClub(isha).
