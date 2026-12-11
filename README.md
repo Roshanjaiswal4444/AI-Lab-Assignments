@@ -11,4 +11,3 @@ Lab1b
 Family Tree
 
 All programs are written in Prolog.
-Graph Search and Routing are not included yet.
