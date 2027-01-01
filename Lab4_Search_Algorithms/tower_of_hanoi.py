@@ -1,19 +1,26 @@
 # Tower of Hanoi using recursion
 
-def hanoi(disks, source, auxiliary, destination):
-    if disks == 1:
+def tower_of_hanoi(n, source, auxiliary, destination):
+    if n == 1:
         print("Move disk 1 from", source, "to", destination)
         return
 
-    hanoi(disks - 1, source, destination, auxiliary)
-    print("Move disk", disks, "from", source, "to", destination)
-    hanoi(disks - 1, auxiliary, source, destination)
+    tower_of_hanoi(n - 1, source, destination, auxiliary)
+    print("Move disk", n, "from", source, "to", destination)
+    tower_of_hanoi(n - 1, auxiliary, source, destination)
 
-n = int(input("Enter number of disks: "))
+n = 3
 
-if n <= 0:
-    print("Please enter a positive number.")
-else:
-    print("Steps:")
-    hanoi(n, "A", "B", "C")
-    print("Total moves =", 2 ** n - 1)
+print("TOWER OF HANOI PROBLEM")
+print("=" * 50)
+print("Number of disks:", n)
+print("\nInitial State:")
+print("A: [3, 2, 1]    B: []    C: []")
+
+print("\nSteps to solve:")
+tower_of_hanoi(n, "A", "B", "C")
+
+print("\nTotal number of moves:", 2 ** n - 1)
+print("\nFinal State:")
+print("A: []    B: []    C: [3, 2, 1]")
+print("Goal reached successfully!")
