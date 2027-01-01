@@ -1,0 +1,28 @@
+graph KathmanduValley {
+    graph [label="Kathmandu Valley Road Map", labelloc=t, fontsize=18, rankdir=LR, nodesep=0.45, ranksep=0.8];
+    node [shape=box, style="rounded", fontname="Arial", fontsize=11];
+    edge [color="#555555", penwidth=1.4];
+
+    kathmandu -- chabahil;
+    kathmandu -- koteshwor;
+    chabahil -- boudha;
+    boudha -- jorpati;
+    jorpati -- gokarneshwor;
+    koteshwor -- thimi;
+    thimi -- bhaktapur;
+    koteshwor -- patan;
+    patan -- satdobato;
+    satdobato -- godawari;
+
+    kathmandu [label="Kathmandu"];
+    chabahil [label="Chabahil"];
+    koteshwor [label="Koteshwor"];
+    boudha [label="Boudha"];
+    jorpati [label="Jorpati"];
+    gokarneshwor [label="Gokarneshwor"];
+    thimi [label="Thimi"];
+    bhaktapur [label="Bhaktapur"];
+    patan [label="Patan"];
+    satdobato [label="Satdobato"];
+    godawari [label="Godawari"];
+}

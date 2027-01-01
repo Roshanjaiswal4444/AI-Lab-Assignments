@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" role="img" aria-label="Kathmandu Valley road graph">
+  <title>Kathmandu Valley Road Map</title>
+  <style>
+    .road { stroke: #555; stroke-width: 2.5; }
+    .place { fill: #f5f5f5; stroke: #333; stroke-width: 1.5; }
+    .name { font: 15px Arial, sans-serif; fill: #222; text-anchor: middle; dominant-baseline: middle; }
+    .heading { font: bold 23px Arial, sans-serif; fill: #222; text-anchor: middle; }
+  </style>
+  <text class="heading" x="450" y="32">Kathmandu Valley Road Map</text>
+  <g class="road" fill="none">
+    <path d="M155 220 L220 108 M155 220 L220 348"/>
+    <path d="M330 108 L390 108 M500 108 L560 108 M670 108 L730 108"/>
+    <path d="M330 348 L390 278 M500 278 L560 278"/>
+    <path d="M330 348 L390 408 M500 408 L560 408 M670 408 L730 408"/>
+  </g>
+  <g>
+    <rect class="place" x="45" y="202" width="110" height="36" rx="7"/><text class="name" x="100" y="220">Kathmandu</text>
+    <rect class="place" x="220" y="90" width="110" height="36" rx="7"/><text class="name" x="275" y="108">Chabahil</text>
+    <rect class="place" x="220" y="330" width="110" height="36" rx="7"/><text class="name" x="275" y="348">Koteshwor</text>
+    <rect class="place" x="390" y="90" width="110" height="36" rx="7"/><text class="name" x="445" y="108">Boudha</text>
+    <rect class="place" x="560" y="90" width="110" height="36" rx="7"/><text class="name" x="615" y="108">Jorpati</text>
+    <rect class="place" x="730" y="90" width="140" height="36" rx="7"/><text class="name" x="800" y="108">Gokarneshwor</text>
+    <rect class="place" x="390" y="260" width="110" height="36" rx="7"/><text class="name" x="445" y="278">Thimi</text>
+    <rect class="place" x="560" y="260" width="110" height="36" rx="7"/><text class="name" x="615" y="278">Bhaktapur</text>
+    <rect class="place" x="390" y="390" width="110" height="36" rx="7"/><text class="name" x="445" y="408">Patan</text>
+    <rect class="place" x="560" y="390" width="110" height="36" rx="7"/><text class="name" x="615" y="408">Satdobato</text>
+    <rect class="place" x="730" y="390" width="110" height="36" rx="7"/><text class="name" x="785" y="408">Godawari</text>
+  </g>
+</svg>
