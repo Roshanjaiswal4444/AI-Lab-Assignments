@@ -1,30 +1,43 @@
-# Simple vacuum cleaning agent using a small room model
+# Vacuum cleaning agent
+import random
 
-rooms = {
-    "A": "Dirty",
-    "B": "Dirty",
-    "C": "Clean",
-    "D": "Dirty"
-}
+rows = 10
+cols = 10
 
-def show_rooms():
-    print("\nRoom status:")
-    for room, status in rooms.items():
-        print(room, ":", status)
+# 0 means clean and 1 means dirty
+room = [[random.randint(0, 1) for _ in range(cols)]
+        for _ in range(rows)]
 
-def vacuum_agent():
-    print("Vacuum Cleaning Agent")
-    show_rooms()
+# Starting position of the vacuum cleaner
+start_row = random.randint(0, rows - 1)
+start_col = random.randint(0, cols - 1)
 
-    for room in rooms:
-        if rooms[room] == "Dirty":
-            print("\nMoving to room", room)
-            print("Room is dirty. Cleaning...")
-            rooms[room] = "Clean"
-        else:
-            print("\nRoom", room, "is already clean.")
+print("Initial Room Condition:")
+for row in room:
+    print(row)
 
-    print("\nCleaning completed.")
-    show_rooms()
+print("\nVacuum cleaner starts at:", (start_row, start_col))
 
-vacuum_agent()
+cost = 0
+
+# Visit every cell once, starting from the selected position.
+start_index = start_row * cols + start_col
+
+for step in range(rows * cols):
+    index = (start_index + step) % (rows * cols)
+    r = index // cols
+    c = index % cols
+
+    if room[r][c] == 1:
+        print("Cleaning room:", (r, c))
+        room[r][c] = 0
+        cost += 2
+    else:
+        print("Room already clean:", (r, c))
+
+print("\nFinal Room Condition:")
+for row in room:
+    print(row)
+
+print("\nTotal Cleaning Cost:", cost)
+print("All rooms are clean!")
