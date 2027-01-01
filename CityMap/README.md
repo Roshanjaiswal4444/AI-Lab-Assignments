@@ -1,16 +1,21 @@
-# City Map
+# Kathmandu Valley City Map
 
-This folder contains a small Prolog program that stores road connections between cities and finds a route between two places.
+This Prolog program represents places as nodes and direct roads as connections. The roads can be used in both directions, and the path rule finds a route without visiting the same place again.
 
 ## Run
 
-1. Open SWI-Prolog.
-2. Load the file:
+Open SWI-Prolog and load the file:
 
-   `[city_map].`
+```prolog
+[city_map].
+```
 
-3. Try a query:
+Try these queries:
 
-   `route(kathmandu, panchkhal, Path).`
+```prolog
+connected(kathmandu, chabahil).
+road(chabahil, kathmandu).
+path(kathmandu, godawari, Route).
+```
 
-The route is returned in the `Path` variable. The program treats each road as a two-way connection and avoids visiting a city more than once.
+The file `City_Map_Graph` shows the same road connections in a simple text diagram.
