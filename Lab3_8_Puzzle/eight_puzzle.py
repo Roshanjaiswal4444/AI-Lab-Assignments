@@ -1,36 +1,36 @@
-# 8 puzzle solver using Breadth First Search
-
+# 8 Puzzle problem using Breadth First Search
 from collections import deque
 
-start = (1, 2, 3,
-         4, 0, 6,
-         7, 5, 8)
+initial = (1, 2, 3,
+           4, 0, 6,
+           7, 5, 8)
 
 goal = (1, 2, 3,
         4, 5, 6,
         7, 8, 0)
 
-def get_neighbours(state):
-    zero = state.index(0)
-    row, col = divmod(zero, 3)
-    moves = []
+def successor(state):
+    result = []
+    pos = state.index(0)
+    row, col = divmod(pos, 3)
 
-    # Possible positions of the blank tile
-    positions = [(row - 1, col), (row + 1, col),
-                 (row, col - 1), (row, col + 1)]
+    moves = [(-1, 0, "Up"), (1, 0, "Down"),
+             (0, -1, "Left"), (0, 1, "Right")]
 
-    for r, c in positions:
+    for dr, dc, action in moves:
+        r, c = row + dr, col + dc
         if 0 <= r < 3 and 0 <= c < 3:
             new_pos = r * 3 + c
-            board = list(state)
-            board[zero], board[new_pos] = board[new_pos], board[zero]
-            moves.append(tuple(board))
+            new_state = list(state)
+            new_state[pos], new_state[new_pos] = (
+                new_state[new_pos], new_state[pos])
+            result.append((tuple(new_state), action))
 
-    return moves
+    return result
 
-def solve_puzzle():
-    queue = deque([(start, [start])])
-    visited = {start}
+def bfs_search():
+    queue = deque([(initial, [])])
+    visited = {initial}
 
     while queue:
         state, path = queue.popleft()
@@ -38,23 +38,30 @@ def solve_puzzle():
         if state == goal:
             return path
 
-        for next_state in get_neighbours(state):
-            if next_state not in visited:
-                visited.add(next_state)
-                queue.append((next_state, path + [next_state]))
+        for new_state, action in successor(state):
+            if new_state not in visited:
+                visited.add(new_state)
+                queue.append((new_state, path + [(action, new_state)]))
 
     return None
 
 def display(state):
     for i in range(0, 9, 3):
         print(state[i:i + 3])
-    print()
 
-solution = solve_puzzle()
+solution = bfs_search()
 
-if solution:
-    print("Solution found in", len(solution) - 1, "moves")
-    for step in solution:
-        display(step)
+print("8 PUZZLE PROBLEM")
+print("=" * 40)
+print("Initial State:")
+display(initial)
+
+if solution is not None:
+    for step, (action, state) in enumerate(solution, 1):
+        print("\nStep:", step, "| Move:", action)
+        display(state)
+
+    print("\nTotal moves:", len(solution))
+    print("Goal reached successfully!")
 else:
-    print("No solution found")
+    print("No solution found.")
