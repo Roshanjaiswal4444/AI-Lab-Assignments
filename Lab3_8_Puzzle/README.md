@@ -1,6 +1,6 @@
 # Lab 3 - 8 Puzzle
 
-This program solves a 3 x 3 sliding puzzle using Breadth First Search (BFS). The blank space is represented by `0`. It prints each board from the starting state to the goal state.
+This program solves the 8 Puzzle using Breadth First Search (BFS). The blank position is represented by 0. The successor function generates the valid moves of the blank tile, and BFS searches for the goal state.
 
 ## Run
 
@@ -8,4 +8,4 @@ This program solves a 3 x 3 sliding puzzle using Breadth First Search (BFS). The
 python eight_puzzle.py
 ```
 
-The starting and goal arrangements can be changed near the top of the Python file. BFS checks states level by level and returns a shortest solution in terms of number of moves.
+The program displays the initial state, each move, the resulting board, and the total number of moves. The current initial state reaches the goal in two moves.
